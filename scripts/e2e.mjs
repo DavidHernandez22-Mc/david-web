@@ -181,7 +181,7 @@ for (const [path, L] of [['/', { base: 'Hola David, vi tu página y quiero una w
 
 // Con animaciones activas (como en un celular normal): cada enlace con sector, sin errores
 // y sin ninguna sección en blanco después de recorrer la página.
-for (const path of ['/', '/en/', ...['odontologia', 'estetica', 'veterinaria', 'inmobiliaria', 'restaurante', 'otro', 'inventado'].map((s) => `/?negocio=${s}`), '/en/?negocio=estetica']) {
+for (const path of ['/', '/en/', ...['barberia', 'odontologia', 'estetica', 'veterinaria', 'inmobiliaria', 'restaurante', 'otro', 'inventado'].map((s) => `/?negocio=${s}`), '/en/?negocio=estetica']) {
   const mc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
   const mp = await mc.newPage();
   const errs = [];
@@ -236,12 +236,16 @@ ok(await page.$eval('[data-reveal]', (e) => getComputedStyle(e).opacity === '1')
   await dp.waitForTimeout(800);
   const top = await dp.evaluate(() => document.querySelector('[data-demo-stage]').getBoundingClientRect().top + scrollY);
   const seen = [];
+  const cut = [];
   for (let i = 0; i < 6; i++) {
     await dp.evaluate((y) => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, y); }, top + (i * 0.45 + 0.1) * 900);
     await dp.waitForTimeout(700);
     seen.push(await dp.textContent('[data-demo-count]'));
+    const bottom = await dp.$eval('.demo-panel.is-active .demo-desktop', (x) => Math.round(x.getBoundingClientRect().bottom));
+    if (bottom > 900) cut.push(`${i + 1}: ${bottom}px`);
   }
   ok(seen.join(',') === '1/6,2/6,3/6,4/6,5/6,6/6', `escenario fijo: cada ~45vh pasa un sector (${seen.join(',')})`);
+  ok(cut.length === 0, `el portátil de cada demo se ve completo en el escenario ${cut.join(', ')}`);
   ok(await dp.$eval('.demo-sticky', (x) => getComputedStyle(x).position === 'sticky'), 'el escenario de demos se fija en computador');
   await dp.evaluate((y) => window.scrollTo(0, y), top - 300);
   await dp.waitForTimeout(800);

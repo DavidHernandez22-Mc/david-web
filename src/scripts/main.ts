@@ -86,7 +86,7 @@ function pop(el: HTMLElement) {
 /* ---------- Escena del hero: computador, celular y marco del titular cambian juntos ---------- */
 const shots = $$<HTMLImageElement>('.shot');
 const groups = [...new Set(shots.map((s) => s.dataset.group!))];
-let currentDemo = shots.find((s) => s.classList.contains('is-on'))?.dataset.demo ?? 'odontologia';
+let currentDemo = shots.find((s) => s.classList.contains('is-on'))?.dataset.demo ?? 'barberia';
 let rotator: number | undefined;
 let swapSeq = 0;
 

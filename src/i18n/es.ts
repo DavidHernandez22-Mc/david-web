@@ -46,6 +46,7 @@ export const es = {
   },
   sectors: {
     general: { chip: '', noun: 'negocio', sub: 'Las diseño a la medida de tu negocio y las conecto a tu WhatsApp. Estoy en Bogotá y trabajo con negocios de todo Colombia.' },
+    barberia: { chip: 'Barbería', noun: 'barbería', sub: 'Tus clientes escogen servicio, barbero y hora, y el turno te llega completo a tu WhatsApp.' },
     odontologia: { chip: 'Consultorio u odontología', noun: 'consultorio', sub: 'Tus pacientes tocan dónde les duele y ven tratamiento, tiempo y precio antes de escribirte.' },
     estetica: { chip: 'Clínica estética', noun: 'clínica estética', sub: 'Tus pacientes arman su plan, ven qué incluye y te escriben listos para agendar, también desde el exterior.' },
     veterinaria: { chip: 'Veterinaria', noun: 'veterinaria', sub: 'Los dueños ven qué vacuna le toca a su mascota y cuándo, y en una urgencia te encuentran con un solo botón.' },

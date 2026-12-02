@@ -47,6 +47,7 @@ export const en: Copy = {
   },
   sectors: {
     general: { chip: '', noun: 'business', sub: 'I design it around your business and connect it to your WhatsApp. I’m based in Bogotá and work with businesses all over Colombia.' },
+    barberia: { chip: 'Barbershop', noun: 'barbershop', sub: 'Your clients pick a service, a barber and a time, and the booking reaches your WhatsApp complete.' },
     odontologia: { chip: 'Dental practice', noun: 'practice', sub: 'Your patients tap where it hurts and see the treatment, time and price before they message you.' },
     estetica: { chip: 'Aesthetic clinic', noun: 'aesthetic clinic', sub: 'Your patients build their plan, see what it includes and message you ready to book, from abroad too.' },
     veterinaria: { chip: 'Vet clinic', noun: 'vet clinic', sub: 'Owners see which vaccine their pet needs and when, and in an emergency they reach you with one button.' },

@@ -17,7 +17,7 @@ const isEs = lang === 'es';
 const general = t.sectors.general;
 const baseMessage = `${t.wa.base} ${t.wa.fallbackNoun}.`;
 const waGeneral = wa(WHATSAPP_NUMBER, baseMessage);
-const sectorIds = ['odontologia', 'estetica', 'veterinaria', 'inmobiliaria', 'restaurante', 'otro'] as const;
+const sectorIds = ['barberia', 'odontologia', 'estetica', 'veterinaria', 'inmobiliaria', 'restaurante', 'otro'] as const;
 const packageIds: PackageId[] = ['esencial', 'profesional', 'premium'];
 const prices = isEs ? COP_PRICES : USD_PRICES;
 const fmt = new Intl.NumberFormat(t.calc.numberFormat, { maximumFractionDigits: 0 });
@@ -30,8 +30,8 @@ const pct = `${Math.round(OFFER.discount * 100)}%`;
 const offerPrice = (p: PackageId) => (isEs ? Math.round((COP_PRICES[p] * (1 - OFFER.discount)) / 10000) * 10000 : Math.round(USD_PRICES[p] * (1 - OFFER.discount)));
 
 // La escena del hero: la demo por defecto y las que rota cuando no hay sector elegido.
-const sceneDemos: DemoId[] = ['odontologia', 'restaurante', 'veterinaria', 'inmobiliaria', 'estetica'];
-const sectorToDemo: Partial<Record<SectorId, DemoId>> = { odontologia: 'odontologia', estetica: 'estetica', veterinaria: 'veterinaria', inmobiliaria: 'inmobiliaria', restaurante: 'restaurante' };
+const sceneDemos: DemoId[] = ['barberia', 'odontologia', 'restaurante', 'veterinaria', 'inmobiliaria', 'estetica'];
+const sectorToDemo: Partial<Record<SectorId, DemoId>> = { barberia: 'barberia', odontologia: 'odontologia', estetica: 'estetica', veterinaria: 'veterinaria', inmobiliaria: 'inmobiliaria', restaurante: 'restaurante' };
 const demoName = (id: string) => DEMOS.find((d) => d.id === id)?.name ?? '';
 const blank = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const titleWords = t.hero.titleLead.split(' ');
@@ -100,7 +100,7 @@ const hasPhoto = existsSync('public/assets/foto-david.webp');
   path={t.home}
   altPath={t.otherHome}
   jsonLd={jsonLd}
-  preloadImage={{ srcset: demoSrcset('odontologia', 'desktop'), sizes: '(min-width: 1024px) 44vw, 1px', media: '(min-width: 1024px)', priority: 'high' }}
+  preloadImage={{ srcset: demoSrcset(sceneDemos[0]!, 'desktop'), sizes: '(min-width: 1024px) 44vw, 1px', media: '(min-width: 1024px)', priority: 'high' }}
 >
   <Icons />
   <a class="skip" href="#main">{t.skip}</a>

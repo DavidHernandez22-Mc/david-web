@@ -1,6 +1,6 @@
 // Datos que no dependen del idioma: demos, colores de sector y precios.
 
-export type SectorId = 'general' | 'odontologia' | 'estetica' | 'veterinaria' | 'inmobiliaria' | 'restaurante' | 'otro';
+export type SectorId = 'general' | 'barberia' | 'odontologia' | 'estetica' | 'veterinaria' | 'inmobiliaria' | 'restaurante' | 'otro';
 export type DemoId = 'barberia' | 'odontologia' | 'estetica' | 'veterinaria' | 'inmobiliaria' | 'restaurante';
 export type PackageId = 'esencial' | 'profesional' | 'premium';
 
@@ -36,6 +36,7 @@ export const demoUrl = (d: DemoMeta, lang: 'es' | 'en') => (lang === 'en' && d.b
 
 export const SECTOR_THEME: Record<SectorId, { bg: string; ink: string; btn: string; btnInk: string }> = {
   general: { bg: '#ff7a1f', ink: '#050f16', btn: '#050f16', btnInk: '#ffffff' },
+  barberia: { bg: '#4f6238', ink: '#ffffff', btn: '#ddd6c6', btnInk: '#2a2a26' },
   odontologia: { bg: '#1c2b27', ink: '#f1f1ec', btn: '#ebebe7', btnInk: '#14211d' },
   estetica: { bg: '#133621', ink: '#f6f3e6', btn: '#f4d96c', btnInk: '#133621' },
   veterinaria: { bg: '#15291f', ink: '#f3f4ee', btn: '#d6f07a', btnInk: '#13251b' },
