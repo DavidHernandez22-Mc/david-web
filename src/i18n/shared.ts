@@ -1,7 +1,7 @@
 // Datos que no dependen del idioma: demos, colores de sector y precios.
 
 export type SectorId = 'general' | 'odontologia' | 'estetica' | 'veterinaria' | 'inmobiliaria' | 'restaurante' | 'otro';
-export type DemoId = 'odontologia' | 'estetica' | 'veterinaria' | 'inmobiliaria' | 'restaurante';
+export type DemoId = 'barberia' | 'odontologia' | 'estetica' | 'veterinaria' | 'inmobiliaria' | 'restaurante';
 export type PackageId = 'esencial' | 'profesional' | 'premium';
 
 export interface DemoMeta {
@@ -21,7 +21,9 @@ export interface DemoMeta {
 }
 
 // Para volver a encender Lumen: publícala en esa URL y cambia live a true.
+// El orden es el de la web: la primera es la más fuerte.
 export const DEMOS: DemoMeta[] = [
+  { id: 'barberia', name: 'Turno Siete', url: 'https://barberia.davidhcwebs.com', live: true, iframe: true, bg: '#4f6238', ink: '#ffffff', btn: '#ddd6c6', btnInk: '#2a2a26' },
   { id: 'odontologia', name: 'Clínica Dental Chicó', url: 'https://odontologia.davidhcwebs.com', bilingual: true, live: true, iframe: true, bg: '#1c2b27', ink: '#f1f1ec', btn: '#ebebe7', btnInk: '#14211d' },
   { id: 'restaurante', name: 'La Plancha 70', url: 'https://restaurante.davidhcwebs.com', live: true, iframe: true, bg: '#c81e12', ink: '#ffffff', btn: '#f7b91c', btnInk: '#1b110c' },
   { id: 'inmobiliaria', name: 'Altamira Propiedades', url: 'https://inmobiliaria.davidhcwebs.com', bilingual: true, live: true, iframe: true, bg: '#dedad3', ink: '#0f0f0d', btn: '#235a4c', btnInk: '#ffffff' },

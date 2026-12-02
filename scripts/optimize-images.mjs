@@ -2,7 +2,9 @@
 import sharp from 'sharp';
 import { existsSync } from 'node:fs';
 
-const ids = ['odontologia', 'restaurante', 'inmobiliaria', 'veterinaria', 'estetica'];
+const all = ['barberia', 'odontologia', 'restaurante', 'inmobiliaria', 'veterinaria', 'estetica'];
+const only = process.argv.slice(2);
+const ids = only.length ? all.filter((id) => only.includes(id)) : all;
 const sizes = { mobile: [260, 390, 560], desktop: [640, 960, 1440] };
 for (const id of ids) {
   for (const [v, widths] of Object.entries(sizes)) {

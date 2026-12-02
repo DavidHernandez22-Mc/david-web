@@ -76,7 +76,7 @@ export const es = {
   },
   demos: {
     title: 'No te lo cuento. Tócalas.',
-    intro: 'Cinco proyectos de ejemplo, completos y funcionando. Toca uno y úsalo aquí mismo, como lo haría tu cliente.',
+    intro: 'Seis proyectos de ejemplo, completos y funcionando. Toca uno y úsalo aquí mismo, como lo haría tu cliente.',
     open: 'Ver demo',
     unavailable: 'Pídemela por WhatsApp',
     skip: 'Saltar las demos',
@@ -88,6 +88,7 @@ export const es = {
     phoneAlt: (n: string) => `${n} en la pantalla de un celular`,
     desktopAlt: (n: string) => `${n} en la pantalla de un computador`,
     items: {
+      barberia: { sector: 'Barbería', tag: '', hook: 'Reserva con servicio, barbero y hora que llega a WhatsApp, y un espejo para comparar cortes.' },
       odontologia: { sector: 'Odontología estética', tag: 'Bilingüe', hook: '“¿Dónde te duele?”: el paciente toca la zona y ve tratamiento, tiempo y precio.' },
       restaurante: { sector: 'Restaurante', tag: '', hook: 'Carrito que arma el pedido y lo manda por WhatsApp, sin comisiones de apps.' },
       inmobiliaria: { sector: 'Inmobiliaria', tag: 'Bilingüe', hook: 'Buscador con filtros, favoritos, agendar visita y calculadora de crédito.' },

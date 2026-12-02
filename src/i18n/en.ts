@@ -77,7 +77,7 @@ export const en: Copy = {
   },
   demos: {
     title: 'Don’t take my word for it. Try them.',
-    intro: 'Five sample projects, complete and working. Open one and use it right here, the way your customer would.',
+    intro: 'Six sample projects, complete and working. Open one and use it right here, the way your customer would.',
     open: 'See demo',
     unavailable: 'Ask me for it on WhatsApp',
     skip: 'Skip the demos',
@@ -89,6 +89,7 @@ export const en: Copy = {
     phoneAlt: (n: string) => `${n} on a phone screen`,
     desktopAlt: (n: string) => `${n} on a computer screen`,
     items: {
+      barberia: { sector: 'Barbershop', tag: '', hook: 'Booking by service, barber and time that lands in WhatsApp, and a mirror to compare cuts.' },
       odontologia: { sector: 'Aesthetic dentistry', tag: 'Bilingual', hook: '“Where does it hurt?”: the patient taps the area and sees treatment, time and price.' },
       restaurante: { sector: 'Restaurant', tag: '', hook: 'A cart that builds the order and sends it over WhatsApp, with no app commissions.' },
       inmobiliaria: { sector: 'Real estate', tag: 'Bilingual', hook: 'Search with filters, favourites, viewing requests and a mortgage calculator.' },
