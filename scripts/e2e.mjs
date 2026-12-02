@@ -288,6 +288,24 @@ ok(await page.$eval('[data-reveal]', (e) => getComputedStyle(e).opacity === '1')
   }
   await nc.close();
 }
+// Sin scroll horizontal en ningún ancho de 320 a 1920 px, y los paquetes caben en su tarjeta.
+// Píxel por píxel sin animaciones; con animaciones, cada 20 px y después de recorrer la página.
+for (const [path, motion, step] of [['/', 'reduce', 1], ['/en/', 'reduce', 1], ['/privacidad/', 'reduce', 1], ['/en/privacy/', 'reduce', 1], ['/', 'no-preference', 20], ['/en/', 'no-preference', 20]]) {
+  const oc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1920, height: 900 }, reducedMotion: motion });
+  const op = await oc.newPage();
+  await op.goto(base + path, { waitUntil: 'load' });
+  if (motion !== 'reduce') {
+    await op.waitForTimeout(1500);
+    await op.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 60)); } });
+  }
+  const bad = [];
+  for (let w = 1920; w >= 320; w -= step) {
+    await op.setViewportSize({ width: w, height: 900 });
+    if (await op.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth || [...document.querySelectorAll('.ticket-in')].some((e) => e.scrollWidth > e.clientWidth + 1))) bad.push(w);
+  }
+  ok(bad.length === 0, `${path} sin scroll horizontal de 320 a 1920 px (${motion}) ${bad.length ? `${bad.length} anchos: ${bad.at(-1)}–${bad[0]}` : ''}`);
+  await oc.close();
+}
 const res = await page.goto(base + '/no-existe/');
 ok(res.status() === 404 && (await page.textContent('h1')).length > 3, `404 con personalidad (${res.status()})`);
 const c2 = await browser.newContext({ ignoreHTTPSErrors: true, javaScriptEnabled: false, viewport: { width: 390, height: 780 } });

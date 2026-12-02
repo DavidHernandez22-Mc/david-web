@@ -144,6 +144,8 @@ html.lenis, html.lenis body { height: auto; }
 .hw:has(> [data-h-word]) { max-width: 100%; }
 .h-word { white-space: normal; }
 .hw-frame { padding-bottom: .02em; margin-bottom: -.02em; }
+/* "para tu" sobre "barbería": la p y la b se tocaban; este sector lleva un poco más de interlínea. */
+html:has(input[name="sector"][value="barberia"]:checked) .hero-title { line-height: .99; }
 .h-frame { position: relative; display: inline-block; width: 1.45em; height: .78em; vertical-align: -.02em; background: var(--h-ink); padding: .055em; overflow: hidden; }
 .h-frame .shot { position: absolute; inset: .055em; width: calc(100% - .11em); height: calc(100% - .11em); object-fit: cover; object-position: top; }
 /* La captura de barbería empieza oscura: el marco baja hasta su titular. */
@@ -669,7 +671,10 @@ html[lang='en'] .close-big { font-size: calc((100vw - var(--gutter) * 2) / 3.86)
 
   .tabs { display: none; }
   .tickets { overflow: visible; gap: 16px; padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); margin-top: clamp(32px, 4vw, 64px); align-items: stretch; }
-  .ticket { flex: 1 1 0; max-width: none; }
+  /* Tres columnas: título y precio escalan con el ancho para que la tarjeta nunca empuje la página. */
+  .ticket { flex: 1 1 0; min-width: 0; max-width: none; }
+  .ticket h3 { font-size: min(4.4vw, 3.5rem); }
+  .ticket-price { font-size: min(4.6vw, 4rem); }
   .ticket-hot { transform: translateY(-24px); }
   .ticket-in { padding: 32px; }
   .maint { grid-template-columns: 1fr auto auto; align-items: center; gap: 40px; padding: 32px; }
