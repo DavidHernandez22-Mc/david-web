@@ -51,6 +51,7 @@ export const es = {
     veterinaria: { chip: 'Veterinaria', noun: 'veterinaria', sub: 'Los dueños ven qué vacuna le toca a su mascota y cuándo, y en una urgencia te encuentran con un solo botón.' },
     inmobiliaria: { chip: 'Inmobiliaria', noun: 'inmobiliaria', sub: 'Tus clientes buscan por barrio y presupuesto, guardan favoritos y calculan el crédito antes de pedirte la visita.' },
     restaurante: { chip: 'Restaurante', noun: 'restaurante', sub: 'Tu cliente arma el pedido en la carta y te llega completo a tu WhatsApp, sin comisiones de apps.' },
+    gimnasio: { chip: 'Gimnasio', noun: 'gimnasio', sub: 'Tus alumnos ven el horario con cupos, reservan su clase por WhatsApp y piden la clase de prueba en un toque.' },
     otro: { chip: 'Otro', noun: 'negocio', sub: 'Cuéntame qué vendes y en 48 horas te muestro un ejemplo hecho para tu negocio, gratis.' },
   } satisfies Record<SectorId, { chip: string; noun: string; sub: string }>,
   problem: {
@@ -93,6 +94,7 @@ export const es = {
       inmobiliaria: { sector: 'Inmobiliaria', tag: 'Bilingüe', hook: 'Buscador con filtros, favoritos, agendar visita y calculadora de crédito.' },
       veterinaria: { sector: 'Veterinaria', tag: '', hook: 'Calendario de vacunas de cada mascota y botón de urgencias.' },
       estetica: { sector: 'Clínica estética', tag: 'Bilingüe', hook: '“Arma tu plan” y planificador de viaje para pacientes extranjeros.' },
+      gimnasio: { sector: 'Gimnasio', tag: '', hook: 'Horario como perfil de montaña con cupos y reserva por WhatsApp, y un terreno 3D que sube con el scroll.' },
     } satisfies Record<DemoId, { sector: string; tag: string; hook: string }>,
   },
   viewer: {

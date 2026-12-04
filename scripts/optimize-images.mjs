@@ -2,7 +2,7 @@
 import sharp from 'sharp';
 import { existsSync } from 'node:fs';
 
-const ids = ['odontologia', 'restaurante', 'inmobiliaria', 'veterinaria', 'estetica'];
+const ids = (process.env.SOLO ? process.env.SOLO.split(',') : ['odontologia', 'restaurante', 'inmobiliaria', 'veterinaria', 'estetica', 'gimnasio']);
 const sizes = { mobile: [260, 390, 560], desktop: [640, 960, 1440] };
 for (const id of ids) {
   for (const [v, widths] of Object.entries(sizes)) {

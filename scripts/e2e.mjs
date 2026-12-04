@@ -72,9 +72,9 @@ for (const [path, L] of [['/', { base: 'Hola David, vi tu página y quiero una w
 
   // Visor
   const live = await page.$$('[data-demo-open]');
-  ok(live.length === 5, `${live.length} demos en vivo`);
+  ok(live.length === 6, `${live.length} demos en vivo`);
   ok(!(await page.textContent('#demos')).match(/Pídemela|Ask me for it/), 'ninguna demo pide WhatsApp en vez de abrir');
-  for (const id of ['odontologia', 'restaurante', 'inmobiliaria', 'veterinaria', 'estetica']) {
+  for (const id of ['odontologia', 'restaurante', 'inmobiliaria', 'veterinaria', 'estetica', 'gimnasio']) {
     await page.$eval(`[data-demo-open="${id}"]`, (a) => a.click());
     await page.waitForTimeout(200);
     ok(await page.$eval('[data-viewer]', (d) => d.open), `visor abre ${id}`);
@@ -120,7 +120,7 @@ for (const [path, L] of [['/', { base: 'Hola David, vi tu página y quiero una w
   await page.$eval('#demos', (e) => e.scrollIntoView());
   await page.waitForTimeout(300);
   ok(await page.$eval('[data-demo-panel="1"]', (p) => { const r = p.getBoundingClientRect(); return r.left < innerWidth && r.right > innerWidth; }), 'la siguiente demo se asoma en el carrusel');
-  ok((await page.$$('[data-demo-dot]')).length === 5, '5 puntos de posición');
+  ok((await page.$$('[data-demo-dot]')).length === 6, '6 puntos de posición');
   await page.$eval('[data-demo-dot="2"]', (b) => b.click());
   await page.waitForTimeout(900);
   ok(await page.$eval('[data-demo-dot="2"]', (b) => b.getAttribute('aria-current') === 'true'), 'tocar el punto 3 lleva a la demo 3');
@@ -181,7 +181,7 @@ for (const [path, L] of [['/', { base: 'Hola David, vi tu página y quiero una w
 
 // Con animaciones activas (como en un celular normal): cada enlace con sector, sin errores
 // y sin ninguna sección en blanco después de recorrer la página.
-for (const path of ['/', '/en/', ...['odontologia', 'estetica', 'veterinaria', 'inmobiliaria', 'restaurante', 'otro', 'inventado'].map((s) => `/?negocio=${s}`), '/en/?negocio=estetica']) {
+for (const path of ['/', '/en/', ...['odontologia', 'estetica', 'veterinaria', 'inmobiliaria', 'restaurante', 'gimnasio', 'otro', 'inventado'].map((s) => `/?negocio=${s}`), '/en/?negocio=estetica']) {
   const mc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
   const mp = await mc.newPage();
   const errs = [];
@@ -236,12 +236,12 @@ ok(await page.$eval('[data-reveal]', (e) => getComputedStyle(e).opacity === '1')
   await dp.waitForTimeout(800);
   const top = await dp.evaluate(() => document.querySelector('[data-demo-stage]').getBoundingClientRect().top + scrollY);
   const seen = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     await dp.evaluate((y) => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, y); }, top + (i * 0.45 + 0.1) * 900);
     await dp.waitForTimeout(700);
     seen.push(await dp.textContent('[data-demo-count]'));
   }
-  ok(seen.join(',') === '1/5,2/5,3/5,4/5,5/5', `escenario fijo: cada ~45vh pasa un sector (${seen.join(',')})`);
+  ok(seen.join(',') === '1/6,2/6,3/6,4/6,5/6,6/6', `escenario fijo: cada ~45vh pasa un sector (${seen.join(',')})`);
   ok(await dp.$eval('.demo-sticky', (x) => getComputedStyle(x).position === 'sticky'), 'el escenario de demos se fija en computador');
   await dp.evaluate((y) => window.scrollTo(0, y), top - 300);
   await dp.waitForTimeout(800);

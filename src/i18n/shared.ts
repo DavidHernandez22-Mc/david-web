@@ -1,7 +1,7 @@
 // Datos que no dependen del idioma: demos, colores de sector y precios.
 
-export type SectorId = 'general' | 'odontologia' | 'estetica' | 'veterinaria' | 'inmobiliaria' | 'restaurante' | 'otro';
-export type DemoId = 'odontologia' | 'estetica' | 'veterinaria' | 'inmobiliaria' | 'restaurante';
+export type SectorId = 'general' | 'odontologia' | 'estetica' | 'veterinaria' | 'inmobiliaria' | 'restaurante' | 'gimnasio' | 'otro';
+export type DemoId = 'odontologia' | 'estetica' | 'veterinaria' | 'inmobiliaria' | 'restaurante' | 'gimnasio';
 export type PackageId = 'esencial' | 'profesional' | 'premium';
 
 export interface DemoMeta {
@@ -27,6 +27,7 @@ export const DEMOS: DemoMeta[] = [
   { id: 'inmobiliaria', name: 'Altamira Propiedades', url: 'https://inmobiliaria.davidhcwebs.com', bilingual: true, live: true, iframe: true, bg: '#dedad3', ink: '#0f0f0d', btn: '#235a4c', btnInk: '#ffffff' },
   { id: 'veterinaria', name: 'Arrayán Clínica Veterinaria', url: 'https://veterinaria.davidhcwebs.com', live: true, iframe: true, bg: '#15291f', ink: '#f3f4ee', btn: '#d6f07a', btnInk: '#13251b' },
   { id: 'estetica', name: 'Lumen Clínica Estética', url: 'https://estetica.davidhcwebs.com', bilingual: true, live: true, iframe: true, bg: '#133621', ink: '#f6f3e6', btn: '#f4d96c', btnInk: '#133621' },
+  { id: 'gimnasio', name: '2.640 Estudio de Altura', url: 'https://gimnasio.davidhcwebs.com', live: true, iframe: true, bg: '#17251f', ink: '#e4e7e1', btn: '#c6f135', btnInk: '#17251f' },
 ];
 
 /** URL de la demo en el idioma de la página: las bilingües abren /en/ desde la web en inglés. */
@@ -39,6 +40,7 @@ export const SECTOR_THEME: Record<SectorId, { bg: string; ink: string; btn: stri
   veterinaria: { bg: '#15291f', ink: '#f3f4ee', btn: '#d6f07a', btnInk: '#13251b' },
   inmobiliaria: { bg: '#dedad3', ink: '#0f0f0d', btn: '#235a4c', btnInk: '#ffffff' },
   restaurante: { bg: '#c81e12', ink: '#ffffff', btn: '#f7b91c', btnInk: '#1b110c' },
+  gimnasio: { bg: '#17251f', ink: '#e4e7e1', btn: '#c6f135', btnInk: '#17251f' },
   otro: { bg: '#050f16', ink: '#ffffff', btn: '#ff7a1f', btnInk: '#050f16' },
 };
 

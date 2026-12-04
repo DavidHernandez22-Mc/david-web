@@ -52,6 +52,7 @@ export const en: Copy = {
     veterinaria: { chip: 'Vet clinic', noun: 'vet clinic', sub: 'Owners see which vaccine their pet needs and when, and in an emergency they reach you with one button.' },
     inmobiliaria: { chip: 'Real estate', noun: 'realty', sub: 'Your clients search by neighbourhood and budget, save favourites and work out their mortgage before asking for a viewing.' },
     restaurante: { chip: 'Restaurant', noun: 'restaurant', sub: 'Your customer builds the order from the menu and it reaches your WhatsApp complete, with no app commissions.' },
+    gimnasio: { chip: 'Gym', noun: 'gym', sub: 'Your members see the schedule with open spots, book their class on WhatsApp and ask for the free trial in one tap.' },
     otro: { chip: 'Other', noun: 'business', sub: 'Tell me what you sell and in 48 hours I’ll show you a free sample made for your business.' },
   } satisfies Record<SectorId, { chip: string; noun: string; sub: string }>,
   problem: {
@@ -94,6 +95,7 @@ export const en: Copy = {
       inmobiliaria: { sector: 'Real estate', tag: 'Bilingual', hook: 'Search with filters, favourites, viewing requests and a mortgage calculator.' },
       veterinaria: { sector: 'Vet clinic', tag: '', hook: 'A vaccine calendar for each pet and an emergency button.' },
       estetica: { sector: 'Aesthetic clinic', tag: 'Bilingual', hook: '“Build your plan” and a travel planner for patients from abroad.' },
+      gimnasio: { sector: 'Gym', tag: '', hook: 'A schedule drawn as a mountain profile with open spots and WhatsApp booking, plus a 3D terrain that climbs as you scroll.' },
     } satisfies Record<DemoId, { sector: string; tag: string; hook: string }>,
   },
   viewer: {
