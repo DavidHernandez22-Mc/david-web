@@ -72,9 +72,9 @@ for (const [path, L] of [['/', { base: 'Hola David, vi tu página y quiero una w
 
   // Visor
   const live = await page.$$('[data-demo-open]');
-  ok(live.length === 6, `${live.length} demos en vivo`);
+  ok(live.length === 7, `${live.length} demos en vivo`);
   ok(!(await page.textContent('#demos')).match(/Pídemela|Ask me for it/), 'ninguna demo pide WhatsApp en vez de abrir');
-  for (const id of ['odontologia', 'restaurante', 'inmobiliaria', 'veterinaria', 'estetica', 'gimnasio']) {
+  for (const id of ['barberia', 'odontologia', 'restaurante', 'inmobiliaria', 'veterinaria', 'estetica', 'gimnasio']) {
     await page.$eval(`[data-demo-open="${id}"]`, (a) => a.click());
     await page.waitForTimeout(200);
     ok(await page.$eval('[data-viewer]', (d) => d.open), `visor abre ${id}`);
@@ -120,7 +120,7 @@ for (const [path, L] of [['/', { base: 'Hola David, vi tu página y quiero una w
   await page.$eval('#demos', (e) => e.scrollIntoView());
   await page.waitForTimeout(300);
   ok(await page.$eval('[data-demo-panel="1"]', (p) => { const r = p.getBoundingClientRect(); return r.left < innerWidth && r.right > innerWidth; }), 'la siguiente demo se asoma en el carrusel');
-  ok((await page.$$('[data-demo-dot]')).length === 6, '6 puntos de posición');
+  ok((await page.$$('[data-demo-dot]')).length === 7, '7 puntos de posición');
   await page.$eval('[data-demo-dot="2"]', (b) => b.click());
   await page.waitForTimeout(900);
   ok(await page.$eval('[data-demo-dot="2"]', (b) => b.getAttribute('aria-current') === 'true'), 'tocar el punto 3 lleva a la demo 3');
@@ -181,7 +181,7 @@ for (const [path, L] of [['/', { base: 'Hola David, vi tu página y quiero una w
 
 // Con animaciones activas (como en un celular normal): cada enlace con sector, sin errores
 // y sin ninguna sección en blanco después de recorrer la página.
-for (const path of ['/', '/en/', ...['odontologia', 'estetica', 'veterinaria', 'inmobiliaria', 'restaurante', 'gimnasio', 'otro', 'inventado'].map((s) => `/?negocio=${s}`), '/en/?negocio=estetica']) {
+for (const path of ['/', '/en/', ...['barberia', 'odontologia', 'estetica', 'veterinaria', 'inmobiliaria', 'restaurante', 'gimnasio', 'otro', 'inventado'].map((s) => `/?negocio=${s}`), '/en/?negocio=estetica']) {
   const mc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
   const mp = await mc.newPage();
   const errs = [];
@@ -236,12 +236,16 @@ ok(await page.$eval('[data-reveal]', (e) => getComputedStyle(e).opacity === '1')
   await dp.waitForTimeout(800);
   const top = await dp.evaluate(() => document.querySelector('[data-demo-stage]').getBoundingClientRect().top + scrollY);
   const seen = [];
-  for (let i = 0; i < 6; i++) {
+  const cut = [];
+  for (let i = 0; i < 7; i++) {
     await dp.evaluate((y) => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, y); }, top + (i * 0.45 + 0.1) * 900);
     await dp.waitForTimeout(700);
     seen.push(await dp.textContent('[data-demo-count]'));
+    const bottom = await dp.$eval('.demo-panel.is-active .demo-desktop', (x) => Math.round(x.getBoundingClientRect().bottom));
+    if (bottom > 900) cut.push(`${i + 1}: ${bottom}px`);
   }
-  ok(seen.join(',') === '1/6,2/6,3/6,4/6,5/6,6/6', `escenario fijo: cada ~45vh pasa un sector (${seen.join(',')})`);
+  ok(seen.join(',') === '1/7,2/7,3/7,4/7,5/7,6/7,7/7', `escenario fijo: cada ~45vh pasa un sector (${seen.join(',')})`);
+  ok(cut.length === 0, `el portátil de cada demo se ve completo en el escenario ${cut.join(', ')}`);
   ok(await dp.$eval('.demo-sticky', (x) => getComputedStyle(x).position === 'sticky'), 'el escenario de demos se fija en computador');
   await dp.evaluate((y) => window.scrollTo(0, y), top - 300);
   await dp.waitForTimeout(800);
@@ -252,7 +256,7 @@ ok(await page.$eval('[data-reveal]', (e) => getComputedStyle(e).opacity === '1')
   await dp.waitForTimeout(800);
   await dp.$eval('[data-demo-panel="2"] [data-demo-open]', (a) => a.click());
   await dp.waitForTimeout(600);
-  ok(await dp.$eval('[data-viewer-frame]', (f) => f.src.startsWith('https://inmobiliaria.davidhcwebs.com')), 'desde el escenario, el visor carga el subdominio real');
+  ok(await dp.$eval('[data-viewer-frame]', (f) => f.src.startsWith('https://restaurante.davidhcwebs.com')), 'desde el escenario, el visor carga el subdominio real');
   ok(derr.length === 0, `computador sin errores ${derr.join('; ')}`);
   await dc.close();
 }
@@ -283,6 +287,24 @@ ok(await page.$eval('[data-reveal]', (e) => getComputedStyle(e).opacity === '1')
     ok(bad.length === 0, `${path} a 320 px ningún sector desborda el titular ${bad.join(', ')}`);
   }
   await nc.close();
+}
+// Sin scroll horizontal en ningún ancho de 320 a 1920 px, y los paquetes caben en su tarjeta.
+// Píxel por píxel sin animaciones; con animaciones, cada 20 px y después de recorrer la página.
+for (const [path, motion, step] of [['/', 'reduce', 1], ['/en/', 'reduce', 1], ['/privacidad/', 'reduce', 1], ['/en/privacy/', 'reduce', 1], ['/', 'no-preference', 20], ['/en/', 'no-preference', 20]]) {
+  const oc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1920, height: 900 }, reducedMotion: motion });
+  const op = await oc.newPage();
+  await op.goto(base + path, { waitUntil: 'load' });
+  if (motion !== 'reduce') {
+    await op.waitForTimeout(1500);
+    await op.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 60)); } });
+  }
+  const bad = [];
+  for (let w = 1920; w >= 320; w -= step) {
+    await op.setViewportSize({ width: w, height: 900 });
+    if (await op.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth || [...document.querySelectorAll('.ticket-in')].some((e) => e.scrollWidth > e.clientWidth + 1))) bad.push(w);
+  }
+  ok(bad.length === 0, `${path} sin scroll horizontal de 320 a 1920 px (${motion}) ${bad.length ? `${bad.length} anchos: ${bad.at(-1)}–${bad[0]}` : ''}`);
+  await oc.close();
 }
 const res = await page.goto(base + '/no-existe/');
 ok(res.status() === 404 && (await page.textContent('h1')).length > 3, `404 con personalidad (${res.status()})`);

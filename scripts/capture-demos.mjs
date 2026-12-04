@@ -1,9 +1,12 @@
 // Captura cada demo en celular y computador → raw-captures/*.png (no se versiona).
 // Después corre optimize-images.mjs. Uso: npm run capture
+// Solo algunas: node scripts/capture-demos.mjs barberia
 // LUMEN_URL permite capturar Lumen desde otra URL (por ejemplo, una build local).
 import { chromium } from 'playwright';
 
+const only = process.argv.slice(2);
 const demos = {
+  barberia: 'https://barberia.davidhcwebs.com',
   odontologia: 'https://odontologia.davidhcwebs.com',
   restaurante: 'https://restaurante.davidhcwebs.com',
   inmobiliaria: 'https://inmobiliaria.davidhcwebs.com',
@@ -11,8 +14,6 @@ const demos = {
   estetica: process.env.LUMEN_URL || 'https://estetica.davidhcwebs.com',
   gimnasio: 'https://gimnasio.davidhcwebs.com',
 };
-// SOLO=gimnasio,restaurante captura solo esas (para no regenerar las demás).
-if (process.env.SOLO) for (const id of Object.keys(demos)) if (!process.env.SOLO.split(',').includes(id)) delete demos[id];
 const views = {
   mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
@@ -45,6 +46,7 @@ async function settle(page) {
 const browser = await chromium.launch();
 const failed = [];
 for (const [id, url] of Object.entries(demos)) {
+  if (only.length && !only.includes(id)) continue;
   for (const [v, opts] of Object.entries(views)) {
     const ctx = await browser.newContext(opts);
     const page = await ctx.newPage();

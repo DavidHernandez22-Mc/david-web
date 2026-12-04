@@ -41,7 +41,7 @@ npm run brand     # regenera logo, favicon e imágenes para compartir
 
 ## Enlaces por sector
 
-`/?negocio=odontologia`, `estetica`, `veterinaria`, `inmobiliaria`, `restaurante` u `otro` abren la página ya adaptada. Sirven para escribirle a un prospecto con su sector ya elegido.
+`/?negocio=barberia`, `odontologia`, `estetica`, `veterinaria`, `inmobiliaria`, `restaurante` u `otro` abren la página ya adaptada. Sirven para escribirle a un prospecto con su sector ya elegido.
 
 ## Analítica
 
